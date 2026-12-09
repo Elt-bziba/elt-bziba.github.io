@@ -10,29 +10,122 @@
   <header>
     <h1>Eliot BZIB</h1>
     <p>Étudiant en BUT Informatique</p>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <section id="projets">
-    <h2>Projets</h2>
-    <article>
-      <h3>Nom du projet</h3>
-      <p>Description courte, technologies utilisées.</p>
-      <a href="https://github.com/elt-bziba/projet">Voir le code</a>
-    </article>
-  </section>
+  <main>
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="grille">
+        <article>
+          <h3>Latice</h3>
+          <p>Jeu de plateau à deux joueurs en Java (SAÉ 2.01), en équipe : modèle MVC, arbitre des règles, version console et interface JavaFX avec glisser-déposer, tests unitaires JUnit 5, build Maven.</p>
+          <p class="tags"><span>C1</span><span>C2</span><span>C6</span></p>
+          <a href="https://github.com/axrtoff/latice">Voir le code</a>
+        </article>
+        <article>
+          <h3>Motus</h3>
+          <p>SAÉ S1.01 : jeu de Motus en Python avec trois niveaux de difficulté, dictionnaire de près de 380 000 mots, menu et sauvegarde des scores dans un fichier binaire.</p>
+          <p class="tags"><span>C1</span><span>C2</span></p>
+          <a href="https://github.com/elt-bziba/motus">Voir le code</a>
+        </article>
+        <article>
+          <h3>BDD JV</h3>
+          <p>SAÉ S1.04 : base SQL sur les ventes de jeux vidéo (16 500 jeux, tables classement et ventes liées par clé étrangère), importée depuis un CSV et interrogée avec SQLPad.</p>
+          <p class="tags"><span>C4</span></p>
+          <a href="https://github.com/elt-bziba/bdd-jv">Voir le code</a>
+        </article>
+        <article>
+          <h3>Réseau</h3>
+          <p>Description du projet.</p>
+          <p class="tags"><span>C3</span></p>
+          <a href="https://github.com/elt-bziba/reseau">Voir le projet</a>
+        </article>
+        <article>
+          <h3>Algo de tri</h3>
+          <p>SAÉ S1.02 : tri à bulles, par insertion et par fusion implémentés en Python, testés sur un fichier de plus d'un million de lignes, avec menu interactif.</p>
+          <p class="tags"><span>C2</span></p>
+          <a href="https://github.com/elt-bziba/algo-tri">Voir le code</a>
+        </article>
+        <article>
+          <h3>Kathara</h3>
+          <p>SAÉ 2.03 : réseau simulé sous Kathará (5 routeurs, 4 PC, 4 serveurs, 7 sous-réseaux) avec routage statique, NAT, serveur DHCP, serveur web Apache, accès SSH/SFTP et captures réseau HTTP et SFTP.</p>
+          <p class="tags"><span>C3</span></p>
+          <a href="https://github.com/elt-bziba/kathara">Voir le projet</a>
+        </article>
+        <article>
+          <h3>Tour de terrain Legrand</h3>
+          <p>Description du projet.</p>
+        </article>
+        <article>
+          <h3>Lacosina</h3>
+          <p>Site de recettes en PHP (architecture MVC, PDO/MySQL, Bootstrap) : inscription et connexion, ajout de recettes avec photo, commentaires, favoris, recherche en JavaScript, validation par un administrateur et journalisation avec Monolog.</p>
+          <p class="tags"><span>C1</span><span>C4</span><span>C6</span></p>
+          <a href="https://github.com/elt-bziba/lacosina">Voir le projet</a>
+        </article>
+      </div>
+    </section>
 
-  <section id="competences">
-    <h2>Compétences</h2>
-    <ul>
-      <li>Linux, Cisco Packet Tracer</li>
-      <li>Python, HTML/CSS</li>
-    </ul>
-  </section>
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div class="competences">
+        <div class="comp">
+          <h3>C1 – Développement d'application</h3>
+          <p>Concevoir, coder, tester une application.</p>
+          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 3 – Autonomie</small>
+          <p class="liens">Latice, Motus, Lacosina</p>
+        </div>
+        <div class="comp">
+          <h3>C2 – Optimisation d'applications</h3>
+          <p>Mettre en œuvre des algorithmes, choisir des structures de données.</p>
+          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 3 – Autonomie</small>
+          <p class="liens">Algo de tri, Latice, Motus</p>
+        </div>
+        <div class="comp">
+          <h3>C3 – Administration de systèmes</h3>
+          <p>Installer, configurer, sécuriser un système.</p>
+          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 2 – Maîtrise partielle</small>
+          <p class="liens">Réseau, Kathara</p>
+        </div>
+        <div class="comp">
+          <h3>C4 – Gestion de données</h3>
+          <p>Modéliser, interroger, administrer une base de données.</p>
+          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 2 – Maîtrise partielle</small>
+          <p class="liens">BDD JV, Lacosina</p>
+        </div>
+        <div class="comp">
+          <h3>C5 – Conduite de projet</h3>
+          <p>Méthode agile, planning, communication.</p>
+          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 2 – Maîtrise partielle</small>
+          <p class="liens">Projet tutoré</p>
+        </div>
+        <div class="comp">
+          <h3>C6 – Collaboration</h3>
+          <p>Travail d'équipe, Git, communication.</p>
+          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <small>Niveau 3 – Autonomie</small>
+          <p class="liens">Latice, Lacosina</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <a href="mailto:ton@mail.fr">ton@mail.fr</a>
-    <a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a>
-  </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <a href="mailto:ton@mail.fr">ton@mail.fr</a>
+      <a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a>
+      <a href="https://github.com/elt-bziba">GitHub</a>
+    </section>
+  </main>
+
+  <footer>© 2026 Eliot BZIB</footer>
 </body>
 </html>
