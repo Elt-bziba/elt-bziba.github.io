@@ -173,39 +173,10 @@ mark { background: rgba(94, 234, 212, .25); color: inherit; border-radius: 3px; 
 :root[data-theme="light"] .top { background: rgba(245, 247, 252, .85); }
 :root[data-theme="light"] .btn.primary, :root[data-theme="light"] .code, :root[data-theme="light"] .tags span, :root[data-theme="light"] .logo span { color: #fff; }
 
-dialog { margin: auto; max-width: min(32rem, 92vw); padding: 1.5rem; color: var(--texte); background: var(--carte); border: 1px solid var(--accent); border-radius: 14px; }
-dialog::backdrop { background: rgba(5, 8, 20, .6); }
-dialog h2 { margin-bottom: .75rem; }
-dialog ul { margin: 0 0 1.25rem 1.1rem; display: grid; gap: .6rem; font-size: .92rem; }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85em; padding: .05em .4em; border-radius: 6px; background: var(--bord); }
 
 .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 30; padding: .6rem 1.1rem; border-radius: 999px; background: var(--carte); border: 1px solid var(--accent); box-shadow: 0 6px 24px rgba(0,0,0,.35); font-size: .9rem; }
 .toast[hidden] { display: none; }
-
-/* Spellbook contrôlé par Monokuma : noir, blanc et rouge. */
-.dossier {
-  width: min(35rem, 92vw);
-  padding: 1.4rem;
-  overflow: hidden;
-  color: #f7f7f7;
-  background: linear-gradient(135deg, #202027 0 49.5%, #101014 50% 100%);
-  border: 2px solid #e62b43;
-  border-radius: 4px;
-  box-shadow: 0 0 0 5px rgba(230, 43, 67, .1), 0 1.5rem 5rem rgba(0, 0, 0, .7);
-}
-.dossier::backdrop { background: rgba(3, 3, 7, .86); backdrop-filter: blur(6px); }
-.dossier-entete { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; border-bottom: 2px solid #e62b43; color: #fff; font-size: .68rem; font-weight: 900; letter-spacing: .12em; }
-.dossier-entete span:last-child { color: #ff6575; }
-.dossier-type { margin: 1.3rem 0 .45rem; color: #ff6575; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-.dossier h2 { margin-bottom: .65rem; color: #fff; font-size: clamp(1.45rem, 5vw, 2rem); }
-.dossier h2::after { background: #e62b43; }
-.dossier .aide { color: #d0d0d5; font-size: .92rem; }
-.indice-cache { position: relative; display: grid; gap: .75rem; margin: 1.3rem 0; padding: 1.2rem; background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 8px, transparent 8px 16px), linear-gradient(110deg, #f3f3f3 0 49.5%, #19191f 50%); border: 1px solid #777; border-left: 5px solid #e62b43; }
-.indice-cache > span:first-child { color: #d51f38; font-size: .66rem; font-weight: 900; letter-spacing: .13em; }
-.indice-cache strong { max-width: 24rem; color: #15151a; font-family: Georgia, serif; font-size: 1.12rem; font-weight: 700; }
-.indice-cache .indice-griffe { color: #fff; font-family: ui-monospace, monospace; font-size: .76rem; font-weight: 900; letter-spacing: .16em; }
-.dossier-conclusion { margin-bottom: 1.2rem; }
-.dossier form { margin-top: 1.1rem; }
 
 .transition-tribunal {
   position: fixed;
@@ -247,37 +218,4 @@ body.transition-tribunal-active .transition-tribunal::before { animation: bande-
   body.transition-tribunal-active .transition-tribunal::before { animation: none; }
   body.transition-tribunal-active .transition-tribunal { clip-path: inset(0); }
   body.transition-tribunal-active .transition-tribunal::before { transform: rotate(-8deg) scaleX(1); }
-}
-
-/* Spellbook Monokuma : surfaces de texte unies pour conserver un contraste net. */
-.indice-cache {
-  background: #f3f3f0;
-}
-.indice-cache > span:first-child {
-  color: #a9152d;
-}
-.indice-cache strong {
-  color: #15151a;
-}
-.indice-cache .indice-griffe {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  padding: .45rem .6rem;
-  color: #fff;
-  background: #15151a;
-  border-left: 3px solid #e62b43;
-  overflow-wrap: anywhere;
-}
-.dossier .btn.primary {
-  color: #fff;
-  background: #b71932;
-  border-color: #ff6575;
-}
-.dossier .btn.primary:hover {
-  background: #941329;
-  border-color: #ff8996;
-}
-.dossier :focus-visible {
-  outline-color: #ff7180;
 }

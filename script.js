@@ -119,13 +119,8 @@
 })();
 
 (function () {
-  var dialogue = document.getElementById("grimoire");
   var tampon = "";
   var transitionEnCours = false;
-
-  function ouvrirDossier() {
-    if (dialogue && typeof dialogue.showModal === "function") dialogue.showModal();
-  }
 
   function lancerLeProces() {
     if (transitionEnCours) return;
@@ -142,7 +137,6 @@
     var cible = e.target;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     if (cible && ((cible.tagName === "INPUT" && cible.type !== "search") || cible.tagName === "TEXTAREA" || cible.isContentEditable)) return;
-    if (dialogue && dialogue.open) return;
     if (e.key.length !== 1) return;
 
     tampon = (tampon + e.key.toLowerCase()).slice(-9);
@@ -153,9 +147,5 @@
       return;
     }
 
-    if (tampon.endsWith("spellbook")) {
-      tampon = "";
-      ouvrirDossier();
-    }
   });
 })();
