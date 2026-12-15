@@ -235,21 +235,30 @@
     </section>
   </main>
 
-  <dialog id="grimoire" aria-labelledby="grimoire-titre">
-    <h2 id="grimoire-titre">Spellbook</h2>
-    <p class="aide">Tape un de ces mots n'importe où sur la page (hors champ de texte).</p>
-    <ul>
-      <li><code>projets</code> <code>competences</code> <code>enseignants</code> <code>technologies</code> <code>apropos</code> <code>contact</code> : aller à la section</li>
-      <li><code>haut</code> : remonter en haut de page</li>
-      <li><code>clair</code> / <code>sombre</code> : changer le thème</li>
-      <li><code>spellbook</code> : afficher cette liste</li>
-    </ul>
-    <form method="dialog"><button class="btn primary">Fermer</button></form>
+  <dialog id="grimoire" class="dossier" aria-labelledby="grimoire-titre">
+    <div class="dossier-entete">
+      <span>HOPE'S PEAK ACADEMY</span>
+      <span>MONOKUMA'S FILE</span>
+    </div>
+    <p class="dossier-type">Règlement officiel · exemplaire confidentiel</p>
+    <h2 id="grimoire-titre">Puhuhuhu… Bienvenue dans mon Spellbook !</h2>
+    <p class="aide">Ici, pas de petits tours de magie ni de raccourcis ennuyeux. C'est moi qui fixe les règles, et vous allez jouer jusqu'au bout !</p>
+    <div class="indice-cache">
+      <span>LE RÈGLEMENT DE MONOKUMA</span>
+      <strong>« La vérité peut vous sauver… ou vous envoyer directement vers le désespoir. »</strong>
+      <span class="indice-griffe" aria-hidden="true">HOPE  /  DESPAIR  /  PUHUHU</span>
+    </div>
+    <p class="aide dossier-conclusion">Un code secret de cinq chiffres ouvre les portes du Class Trial. À vous de le retrouver. Bonne chance, les petits désespérés !</p>
+    <form method="dialog"><button class="btn primary">J'ai compris, Monokuma…</button></form>
   </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="transition-tribunal" class="transition-tribunal" aria-hidden="true">
+    <p>MONOKUMA PRESENTS</p>
+    <strong>11037</strong>
+    <span>CLASS TRIAL INITIATED</span>
+  </div>
 
   <footer>
-    <span>© 2026 Eliot BZIB · Astuce : tape « spellbook »</span>
+    <span>© 2026 Eliot BZIB · Tape « spellbook » pour consulter les indices.</span>
     <button type="button" id="anim" aria-pressed="true">Animations : complètes</button>
   </footer>
 </body>

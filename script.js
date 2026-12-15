@@ -120,61 +120,42 @@
 
 (function () {
   var dialogue = document.getElementById("grimoire");
-  var toast = document.getElementById("toast");
-  var racine = document.documentElement;
   var tampon = "";
-  var minuteur;
+  var transitionEnCours = false;
 
-  var sections = {
-    projets: "projets", competences: "competences", enseignants: "enseignants",
-    technologies: "technologies", apropos: "apropos", contact: "contact", haut: "accueil"
-  };
-
-  try {
-    var theme = localStorage.getItem("theme");
-    if (theme) racine.setAttribute("data-theme", theme);
-  } catch (e) {}
-
-  function annoncer(texte) {
-    toast.textContent = texte;
-    toast.hidden = false;
-    clearTimeout(minuteur);
-    minuteur = setTimeout(function () { toast.hidden = true; }, 2200);
+  function ouvrirDossier() {
+    if (dialogue && typeof dialogue.showModal === "function") dialogue.showModal();
   }
 
-  function changerTheme(valeur) {
-    racine.setAttribute("data-theme", valeur);
-    try { localStorage.setItem("theme", valeur); } catch (e) {}
-    annoncer("Thème " + valeur);
-  }
+  function lancerLeProces() {
+    if (transitionEnCours) return;
+    transitionEnCours = true;
+    document.body.classList.add("transition-tribunal-active");
 
-  function lancer(mot) {
-    if (mot === "spellbook") {
-      if (dialogue.showModal) dialogue.showModal();
-      return;
-    }
-    if (mot === "clair") { changerTheme("light"); return; }
-    if (mot === "sombre") { changerTheme("dark"); return; }
-    var cible = sections[mot] && document.getElementById(sections[mot]);
-    if (cible) {
-      var champ = document.getElementById("recherche");
-      if (champ && champ.value) { champ.value = ""; champ.dispatchEvent(new Event("input")); }
-      cible.scrollIntoView({ behavior: "smooth" });
-      annoncer("→ " + mot);
-    }
+    var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(function () {
+      window.location.href = "danganronpa.html";
+    }, mouvementReduit ? 80 : 850);
   }
-
-  var mots = ["spellbook", "clair", "sombre"].concat(Object.keys(sections));
 
   document.addEventListener("keydown", function (e) {
-    var t = e.target;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-    if (dialogue.open) return;
+    var cible = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (cible && ((cible.tagName === "INPUT" && cible.type !== "search") || cible.tagName === "TEXTAREA" || cible.isContentEditable)) return;
+    if (dialogue && dialogue.open) return;
     if (e.key.length !== 1) return;
-    tampon = (tampon + e.key.toLowerCase()).slice(-14);
-    for (var i = 0; i < mots.length; i++) {
-      if (tampon.slice(-mots[i].length) === mots[i]) { tampon = ""; lancer(mots[i]); break; }
+
+    tampon = (tampon + e.key.toLowerCase()).slice(-9);
+
+    if (tampon.endsWith("11037")) {
+      tampon = "";
+      lancerLeProces();
+      return;
+    }
+
+    if (tampon.endsWith("spellbook")) {
+      tampon = "";
+      ouvrirDossier();
     }
   });
 })();

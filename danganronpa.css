@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+:root {
+  color-scheme: dark;
+  --fond: #111114;
+  --panneau: #1b1b22;
+  --blanc: #f7f7f4;
+  --gris: #b6b6bf;
+  --rouge: #e52b43;
+  --rose: #ff7180;
+  --noir: #09090c;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--fond); scroll-behavior: smooth; }
+body { min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--blanc); background: radial-gradient(ellipse at 75% 0, #292027 0, var(--fond) 50rem); font-family: 'DM Mono', 'SFMono-Regular', Consolas, monospace; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--rose); outline-offset: 5px; }
+.fond-lignes { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .14; background: repeating-linear-gradient(135deg, transparent 0 32px, #777 33px, transparent 34px 68px); }
+.barre-haute, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem max(1.2rem, calc((100% - 1080px) / 2)); border-bottom: 1px solid #393941; }
+.identite { display: inline-flex; align-items: center; gap: .7rem; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+.insigne { display: grid; place-items: center; width: 2rem; height: 2rem; color: #111; background: var(--blanc); font-family: 'Barlow Condensed', Impact, sans-serif; font-size: 1.3rem; }
+.identite small { margin-left: .35rem; padding: .2rem .4rem; color: var(--rose); border: 1px solid #713247; font-size: .58rem; }
+.statut { color: var(--gris); font-size: .62rem; letter-spacing: .1em; }
+.statut i { display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: var(--rouge); box-shadow: 0 0 12px var(--rouge); }
+.dossier-principal { width: min(100% - 2.4rem, 1000px); margin: 3.4rem auto 5rem; }
+.tampon { display: inline-flex; align-items: center; gap: .8rem; padding: .45rem .7rem; color: var(--rose); border: 1px solid var(--rouge); font-size: .65rem; font-weight: 700; letter-spacing: .13em; transform: rotate(-2deg); }
+.tampon span { padding-left: .8rem; border-left: 1px solid #743448; color: var(--gris); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr); align-items: center; gap: 2rem; margin: 3.2rem 0 4rem; }
+.surtitre { margin: 0 0 .6rem; color: var(--rose); font-size: .68rem; font-weight: 700; letter-spacing: .2em; }
+h1, h2, .nom-mascotte, .sceau-verdict strong { font-family: 'Barlow Condensed', Impact, 'Liberation Sans Narrow', sans-serif; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(5rem, 13vw, 9.5rem); font-weight: 900; line-height: .76; letter-spacing: -.045em; }
+h1 span { color: var(--rouge); text-shadow: 5px 5px 0 #5c1026; }
+.intro { max-width: 40rem; margin: 1.5rem 0 1rem; color: var(--gris); font-size: .88rem; line-height: 1.9; }
+.signature-monokuma { max-width: 34rem; padding-left: 1rem; border-left: 3px solid var(--rouge); color: #f1e2e4; font-size: .82rem; font-style: italic; line-height: 1.7; }
+.mascotte-carte { position: relative; display: grid; justify-items: center; gap: .55rem; min-height: 370px; padding: 1.2rem; overflow: hidden; border: 1px solid #55545d; background: linear-gradient(135deg, #f3f3f0 0 49.5%, #16161c 50% 100%); box-shadow: 12px 12px 0 rgba(0,0,0,.26); }
+.mascotte-legende { position: absolute; top: 1rem; left: 1rem; color: #a51d30; font-size: .55rem; font-weight: 900; letter-spacing: .12em; }
+.monokuma {
+  display: block;
+  width: min(100%, 255px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 1.65rem auto 0;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .28));
+}
+.nom-mascotte { color: #fff; font-size: 2.3rem; font-weight: 900; letter-spacing: .07em; text-shadow: 2px 2px 0 #222; }
+.mascotte-sous-titre { color: #ff7583; font-size: .58rem; font-weight: 900; letter-spacing: .25em; }
+.tampon-surveillance { position: absolute; right: .9rem; bottom: .8rem; padding: .3rem .5rem; color: #fff; border: 1px solid #e52b43; background: #18181e; font-size: .52rem; letter-spacing: .12em; }
+.annonce { position: relative; overflow: hidden; border: 1px solid #65616a; background: linear-gradient(110deg, #f0f0ee 0 50%, #1b1b22 50% 100%); box-shadow: 10px 10px 0 rgba(0,0,0,.24); }
+.annonce-entete, .annonce-pied { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; font-size: .62rem; font-weight: 900; letter-spacing: .12em; }
+.annonce-entete { color: #fff; background: #d8203b; }
+.annonce-corps { padding: clamp(1.4rem, 4vw, 2.7rem); color: #19191e; }
+.annonce-corps .etiquette { margin: 0 0 .6rem; color: #be1931; font-size: .62rem; font-weight: 900; letter-spacing: .16em; }
+.annonce-corps h2 { max-width: 40rem; margin: 0 0 .8rem; font-size: clamp(2.4rem, 5vw, 4rem); line-height: .94; }
+.annonce-corps p:not(.etiquette) { max-width: 46rem; margin: 0; color: #44444b; font-size: .83rem; line-height: 1.9; }
+.puhuhu { margin-top: 1rem; color: #d91e3b; font-family: 'Barlow Condensed', Impact, sans-serif; font-size: clamp(1.6rem, 5vw, 2.7rem); font-weight: 900; letter-spacing: .1em; transform: rotate(-2deg); }
+.annonce-pied { border-top: 1px solid #555; color: #bcbcc4; background: #16161c; }
+.cartes-jeu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 3.5rem 0; }
+.carte-jeu { position: relative; min-height: 230px; padding: 1.2rem; border: 1px solid #484851; background: #1a1a21; }
+.carte-jeu::after { content: ''; position: absolute; top: 0; right: 0; width: 35%; height: 5px; background: var(--rouge); }
+.numero-carte { color: var(--rose); font-size: .56rem; font-weight: 700; letter-spacing: .13em; }
+.symbole-carte { display: block; margin: 1.3rem 0 .5rem; color: #f0f0ef; font-size: 2rem; }
+.carte-jeu h2 { margin: 0 0 .5rem; font-size: 2rem; }
+.carte-jeu p { margin: 0; color: var(--gris); font-size: .76rem; line-height: 1.8; }
+.carte-espoir { background: linear-gradient(155deg, #f0f0ed, #bdbdc4); color: #17171d; }
+.carte-espoir .numero-carte, .carte-espoir .symbole-carte { color: #bf1e36; }
+.carte-espoir p { color: #414149; }
+.carte-proces { background: linear-gradient(155deg, #282832, #17171d); }
+.carte-desespoir { background: linear-gradient(155deg, #401b27, #19171d 75%); }
+.verdict-final { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin: 4rem 0 2.5rem; padding: 2rem 0; border-top: 1px solid #4a3c48; border-bottom: 1px solid #4a3c48; }
+.verdict-final h2 { margin: 0 0 .7rem; font-size: clamp(2.7rem, 6vw, 4.5rem); line-height: .9; }
+.verdict-final h2 span { color: var(--rose); }
+.verdict-final p:not(.surtitre) { color: var(--gris); font-size: .82rem; line-height: 1.8; }
+.sceau-verdict { display: grid; justify-items: center; min-width: 180px; padding: 1.2rem; border: 4px double var(--rouge); color: var(--rose); transform: rotate(5deg); }
+.sceau-verdict span { font-size: .66rem; font-weight: 900; letter-spacing: .2em; }
+.sceau-verdict strong { font-size: 2.8rem; line-height: .95; }
+.sceau-verdict small { margin-top: .5rem; color: var(--gris); font-size: .45rem; letter-spacing: .12em; }
+.fin-proces { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid #4a3c48; color: var(--gris); font-size: .58rem; letter-spacing: .12em; }
+.retour { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.8rem; padding: .8rem 1.1rem; border: 1px solid #5a5d69; background: #171922; font-size: .75rem; font-weight: 600; transition: background .2s, border-color .2s, transform .2s; }
+.retour:hover { border-color: var(--rose); background: #2a1822; transform: translateX(-3px); }
+.retour span { color: var(--rose); font-size: 1.15rem; }
+footer { border-top: 1px solid #393a45; border-bottom: 0; color: #878996; font-size: .58rem; letter-spacing: .14em; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .mascotte-carte { width: min(100%, 370px); justify-self: center; }
+  .cartes-jeu { grid-template-columns: 1fr; }
+  .carte-jeu { min-height: 190px; }
+  .verdict-final { align-items: flex-start; flex-direction: column; }
+  .fin-proces { flex-wrap: wrap; }
+}
+@media (max-width: 520px) {
+  .barre-haute { align-items: flex-start; flex-direction: column; }
+  .dossier-principal { margin-top: 2.5rem; }
+  .annonce-entete, .annonce-pied { font-size: .5rem; }
+  .fin-proces { font-size: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+/* Corrections de contraste : aucun texte ne doit se perdre sur le côté noir de Monokuma. */
+.mascotte-legende {
+  padding: .35rem .5rem;
+  color: #941329;
+  background: #fff;
+  border: 1px solid #941329;
+}
+.nom-mascotte {
+  position: relative;
+  z-index: 1;
+  padding: .12em .42em;
+  color: #fff;
+  background: #111116;
+  border: 1px solid #e52b43;
+  text-shadow: none;
+}
+.mascotte-sous-titre {
+  position: relative;
+  z-index: 1;
+  padding: .35rem .55rem;
+  color: #fff;
+  background: #b71932;
+  border: 1px solid #ff8996;
+}
+
+/* Le texte de l'annonce reste sur une surface claire, plutôt que de traverser le fond bicolore. */
+.annonce {
+  background: #f0f0ee;
+}
+.annonce-corps {
+  color: #17171d;
+  background: #f0f0ee;
+}
+.annonce-corps h2 {
+  color: #17171d;
+}
+.annonce-corps p:not(.etiquette) {
+  color: #3c3c44;
+}
+.annonce-corps .etiquette {
+  color: #a9152d;
+}
+.puhuhu {
+  color: #b71932;
+}
+
+/* Renforce la lisibilité de l'animation de verdict sur les bandes claires et sombres. */
+.transition-tribunal strong {
+  color: #fff;
+  -webkit-text-stroke: 2px #101014;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #101014;
+}
+.transition-tribunal span {
+  padding: .4rem .65rem;
+  color: #fff;
+  background: #101014;
+  border: 1px solid #e52b43;
+}
