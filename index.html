@@ -3,67 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio d'Eliot BZIB, étudiant en BUT Informatique : projets, compétences et technologies.">
+  <meta name="theme-color" content="#0b1020">
   <title>Eliot BZIB – Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Eliot BZIB</h1>
-    <p>Étudiant en BUT Informatique</p>
-    <nav>
+  <a class="skip" href="#projets">Aller au contenu</a>
+
+  <header class="top">
+    <a class="logo" href="#accueil"><span>E</span>Eliot BZIB</a>
+    <nav aria-label="Navigation principale">
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
+      <a href="#enseignants">Enseignants</a>
+      <a href="#technologies">Technologies</a>
+      <a href="#apropos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
+    <label class="recherche">
+      <span class="sr">Rechercher</span>
+      <input type="search" id="recherche" placeholder="Rechercher (Java, SQL, C3, Kathara…)" autocomplete="off">
+    </label>
   </header>
 
   <main>
+    <p id="resultat" class="resultat" role="status" aria-live="polite" hidden></p>
+    <section id="accueil" class="hero">
+      <p class="eyebrow">Portfolio 2026</p>
+      <h1>Bonjour, je suis <em>Eliot BZIB</em></h1>
+      <p class="lead">Étudiant en BUT Informatique. Je conçois des applications, j'administre des réseaux et j'aime comprendre comment les choses fonctionnent.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projets">Voir mes projets</a>
+        <a class="btn" href="#contact">Me contacter</a>
+      </div>
+
+      <div class="profil">
+        <dl>
+          <div><dt>Formation</dt><dd>BUT Informatique</dd></div>
+          <div><dt>Établissement</dt><dd>IUT – À compléter</dd></div>
+          <div><dt>Année</dt><dd>1<sup>re</sup> / 3 ans – À ajuster</dd></div>
+        </dl>
+        <ul class="compteurs">
+          <li><b data-count="projets">0</b><span>Projets</span></li>
+          <li><b data-count="competences">0</b><span>Compétences</span></li>
+          <li><b data-count="technologies">0</b><span>Technologies</span></li>
+        </ul>
+      </div>
+    </section>
+
     <section id="projets">
       <h2>Projets</h2>
       <div class="grille">
-        <article>
+        <article class="projet">
+          <p class="type">SAÉ 2.01 · Travail d'équipe</p>
           <h3>Latice</h3>
-          <p>Jeu de plateau à deux joueurs en Java (SAÉ 2.01), en équipe : modèle MVC, arbitre des règles, version console et interface JavaFX avec glisser-déposer, tests unitaires JUnit 5, build Maven.</p>
+          <p>Jeu de plateau à deux joueurs en Java : modèle MVC, arbitre des règles, version console et interface JavaFX avec glisser-déposer, tests unitaires JUnit 5, build Maven.</p>
+          <ul class="chips"><li>Java</li><li>JavaFX</li><li>JUnit</li><li>Maven</li></ul>
           <p class="tags"><span>C1</span><span>C2</span><span>C6</span></p>
           <a href="https://github.com/axrtoff/latice">Voir le code</a>
         </article>
-        <article>
+        <article class="projet">
+          <p class="type">SAÉ S1.01</p>
           <h3>Motus</h3>
-          <p>SAÉ S1.01 : jeu de Motus en Python avec trois niveaux de difficulté, dictionnaire de près de 380 000 mots, menu et sauvegarde des scores dans un fichier binaire.</p>
+          <p>Jeu de Motus en Python avec trois niveaux de difficulté, dictionnaire de près de 380 000 mots, menu et sauvegarde des scores dans un fichier binaire.</p>
+          <ul class="chips"><li>Python</li></ul>
           <p class="tags"><span>C1</span><span>C2</span></p>
           <a href="https://github.com/elt-bziba/motus">Voir le code</a>
         </article>
-        <article>
-          <h3>BDD JV</h3>
-          <p>SAÉ S1.04 : base SQL sur les ventes de jeux vidéo (16 500 jeux, tables classement et ventes liées par clé étrangère), importée depuis un CSV et interrogée avec SQLPad.</p>
-          <p class="tags"><span>C4</span></p>
-          <a href="https://github.com/elt-bziba/bdd-jv">Voir le code</a>
-        </article>
-        <article>
-          <h3>Réseau</h3>
-          <p>Description du projet.</p>
-          <p class="tags"><span>C3</span></p>
-          <a href="https://github.com/elt-bziba/reseau">Voir le projet</a>
-        </article>
-        <article>
+        <article class="projet">
+          <p class="type">SAÉ S1.02</p>
           <h3>Algo de tri</h3>
-          <p>SAÉ S1.02 : tri à bulles, par insertion et par fusion implémentés en Python, testés sur un fichier de plus d'un million de lignes, avec menu interactif.</p>
+          <p>Tri à bulles, par insertion et par fusion implémentés en Python, testés sur un fichier de plus d'un million de lignes, avec menu interactif.</p>
+          <ul class="chips"><li>Python</li><li>Algorithmique</li></ul>
           <p class="tags"><span>C2</span></p>
           <a href="https://github.com/elt-bziba/algo-tri">Voir le code</a>
         </article>
-        <article>
+        <article class="projet">
+          <p class="type">SAÉ S1.04</p>
+          <h3>BDD JV</h3>
+          <p>Base SQL sur les ventes de jeux vidéo (16 500 jeux, tables classement et ventes liées par clé étrangère), importée depuis un CSV et interrogée avec SQLPad.</p>
+          <ul class="chips"><li>SQL</li><li>SQLite</li></ul>
+          <p class="tags"><span>C4</span></p>
+          <a href="https://github.com/elt-bziba/bdd-jv">Voir le code</a>
+        </article>
+        <article class="projet">
+          <p class="type">SAÉ 2.03</p>
           <h3>Kathara</h3>
-          <p>SAÉ 2.03 : réseau simulé sous Kathará (5 routeurs, 4 PC, 4 serveurs, 7 sous-réseaux) avec routage statique, NAT, serveur DHCP, serveur web Apache, accès SSH/SFTP et captures réseau HTTP et SFTP.</p>
+          <p>Réseau simulé sous Kathará (5 routeurs, 4 PC, 4 serveurs, 7 sous-réseaux) avec routage statique, NAT, serveur DHCP, serveur web Apache, accès SSH/SFTP et captures réseau HTTP et SFTP.</p>
+          <ul class="chips"><li>Kathará</li><li>Linux</li><li>Apache</li><li>DHCP</li></ul>
           <p class="tags"><span>C3</span></p>
           <a href="https://github.com/elt-bziba/kathara">Voir le projet</a>
         </article>
-        <article>
+        <article class="projet">
+          <p class="type">Projet</p>
+          <h3>Réseau</h3>
+          <p>Description du projet.</p>
+          <ul class="chips"><li>Réseau</li></ul>
+          <p class="tags"><span>C3</span></p>
+          <a href="https://github.com/elt-bziba/reseau">Voir le projet</a>
+        </article>
+        <article class="projet">
+          <p class="type">Projet</p>
           <h3>Tour de terrain Legrand</h3>
           <p>Description du projet.</p>
         </article>
-        <article>
+        <article class="projet">
+          <p class="type">Projet web · Travail d'équipe</p>
           <h3>Lacosina</h3>
           <p>Site de recettes en PHP (architecture MVC, PDO/MySQL, Bootstrap) : inscription et connexion, ajout de recettes avec photo, commentaires, favoris, recherche en JavaScript, validation par un administrateur et journalisation avec Monolog.</p>
+          <ul class="chips"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>Bootstrap</li></ul>
           <p class="tags"><span>C1</span><span>C4</span><span>C6</span></p>
           <a href="https://github.com/elt-bziba/lacosina">Voir le projet</a>
         </article>
@@ -72,60 +122,135 @@
 
     <section id="competences">
       <h2>Compétences</h2>
+      <p class="aide">Clique sur une compétence pour voir son niveau et les projets associés.</p>
       <div class="competences">
-        <div class="comp">
-          <h3>C1 – Développement d'application</h3>
+        <details class="comp" data-n="3">
+          <summary><span class="code">C1</span>Réaliser un développement d'application</summary>
           <p>Concevoir, coder, tester une application.</p>
-          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 3 – Autonomie</small>
           <p class="liens">Latice, Motus, Lacosina</p>
-        </div>
-        <div class="comp">
-          <h3>C2 – Optimisation d'applications</h3>
+        </details>
+        <details class="comp" data-n="3">
+          <summary><span class="code">C2</span>Optimiser des applications</summary>
           <p>Mettre en œuvre des algorithmes, choisir des structures de données.</p>
-          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 3 – Autonomie</small>
           <p class="liens">Algo de tri, Latice, Motus</p>
-        </div>
-        <div class="comp">
-          <h3>C3 – Administration de systèmes</h3>
+        </details>
+        <details class="comp" data-n="2">
+          <summary><span class="code">C3</span>Administrer des systèmes</summary>
           <p>Installer, configurer, sécuriser un système.</p>
-          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 2 – Maîtrise partielle</small>
           <p class="liens">Réseau, Kathara</p>
-        </div>
-        <div class="comp">
-          <h3>C4 – Gestion de données</h3>
+        </details>
+        <details class="comp" data-n="2">
+          <summary><span class="code">C4</span>Gérer des données</summary>
           <p>Modéliser, interroger, administrer une base de données.</p>
-          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 2 – Maîtrise partielle</small>
           <p class="liens">BDD JV, Lacosina</p>
-        </div>
-        <div class="comp">
-          <h3>C5 – Conduite de projet</h3>
+        </details>
+        <details class="comp" data-n="2">
+          <summary><span class="code">C5</span>Conduire un projet</summary>
           <p>Méthode agile, planning, communication.</p>
-          <div class="niveau" data-n="2"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 2 – Maîtrise partielle</small>
-          <p class="liens">Projet tutoré</p>
-        </div>
-        <div class="comp">
-          <h3>C6 – Collaboration</h3>
+          <p class="liens">Projet tutoré – À compléter</p>
+        </details>
+        <details class="comp" data-n="3">
+          <summary><span class="code">C6</span>Collaborer</summary>
           <p>Travail d'équipe, Git, communication.</p>
-          <div class="niveau" data-n="3"><i></i><i></i><i></i><i></i></div>
+          <div class="niveau"><i></i><i></i><i></i><i></i></div>
           <small>Niveau 3 – Autonomie</small>
           <p class="liens">Latice, Lacosina</p>
-        </div>
+        </details>
+      </div>
+      <p class="legende">Échelle : 1 Initiation · 2 Maîtrise partielle · 3 Autonomie · 4 Maîtrise avancée</p>
+    </section>
+
+    <section id="enseignants">
+      <h2>Enseignants</h2>
+      <p class="aide">Vue d'ensemble : quelle compétence est travaillée dans quel projet.</p>
+      <div class="tableau">
+        <table>
+          <thead>
+            <tr><th>Compétence</th><th>Latice</th><th>Motus</th><th>Algo de tri</th><th>BDD JV</th><th>Kathara</th><th>Réseau</th><th>Lacosina</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>C1 Développer</th><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><th>C2 Optimiser</th><td>✓</td><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td></tr>
+            <tr><th>C3 Administrer</th><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td></td></tr>
+            <tr><th>C4 Données</th><td></td><td></td><td></td><td>✓</td><td></td><td></td><td>✓</td></tr>
+            <tr><th>C5 Projet</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th>C6 Collaborer</th><td>✓</td><td></td><td></td><td></td><td></td><td></td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="technologies">
+      <h2>Technologies</h2>
+      <ul class="technos">
+        <li><b>Java</b><span>Langage</span></li>
+        <li><b>JavaFX</b><span>Interface</span></li>
+        <li><b>Python</b><span>Langage</span></li>
+        <li><b>PHP</b><span>Web</span></li>
+        <li><b>JavaScript</b><span>Web</span></li>
+        <li><b>HTML/CSS</b><span>Web</span></li>
+        <li><b>SQL</b><span>Données</span></li>
+        <li><b>MySQL</b><span>Données</span></li>
+        <li><b>Maven</b><span>Outil</span></li>
+        <li><b>JUnit</b><span>Tests</span></li>
+        <li><b>Git</b><span>Outil</span></li>
+        <li><b>Linux</b><span>Système</span></li>
+        <li><b>Kathará</b><span>Réseau</span></li>
+        <li><b>Apache</b><span>Serveur</span></li>
+      </ul>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos</h2>
+      <div class="trois">
+        <div><h3>Parcours</h3><p>À compléter : ton parcours avant et pendant le BUT.</p></div>
+        <div><h3>Ce qui me motive</h3><p>À compléter : ce qui te plaît dans l'informatique.</p></div>
+        <div><h3>Objectif</h3><p>À compléter : poursuite d'études, alternance, métier visé.</p></div>
       </div>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <a href="mailto:ton@mail.fr">ton@mail.fr</a>
-      <a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a>
-      <a href="https://github.com/elt-bziba">GitHub</a>
+      <form action="mailto:ton@mail.fr" method="post" enctype="text/plain">
+        <label>Nom<input type="text" name="nom" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn primary" type="submit">Envoyer</button>
+      </form>
+      <p class="liens-contact">
+        <a href="mailto:ton@mail.fr">ton@mail.fr</a>
+        <a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a>
+        <a href="https://github.com/elt-bziba">GitHub</a>
+      </p>
     </section>
   </main>
 
-  <footer>© 2026 Eliot BZIB</footer>
+  <dialog id="grimoire" aria-labelledby="grimoire-titre">
+    <h2 id="grimoire-titre">Spellbook</h2>
+    <p class="aide">Tape un de ces mots n'importe où sur la page (hors champ de texte).</p>
+    <ul>
+      <li><code>projets</code> <code>competences</code> <code>enseignants</code> <code>technologies</code> <code>apropos</code> <code>contact</code> : aller à la section</li>
+      <li><code>haut</code> : remonter en haut de page</li>
+      <li><code>clair</code> / <code>sombre</code> : changer le thème</li>
+      <li><code>spellbook</code> : afficher cette liste</li>
+    </ul>
+    <form method="dialog"><button class="btn primary">Fermer</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer>
+    <span>© 2026 Eliot BZIB · Astuce : tape « spellbook »</span>
+    <button type="button" id="anim" aria-pressed="true">Animations : complètes</button>
+  </footer>
 </body>
 </html>
