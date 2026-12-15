@@ -10,6 +10,7 @@
 </head>
 <body>
   <div class="fond-lignes" aria-hidden="true"></div>
+
   <header class="barre-haute">
     <a class="identite" href="index.html"><span class="insigne">E</span> ELIOT BZIB <small>SECRET FILE</small></a>
     <span class="statut"><i></i> HOPE'S PEAK ACADEMY · SURVEILLANCE ACTIVE</span>
@@ -25,6 +26,7 @@
         <p class="intro">Félicitations ! Vous avez été sélectionné pour participer à une expérience scolaire absolument inoubliable. Les règles sont simples… enfin, presque.</p>
         <div class="signature-monokuma">« Upuhuhuhu ! N'essayez pas de vous enfuir, mes petits élèves ! »</div>
       </div>
+
       <div class="mascotte-carte">
         <div class="mascotte-legende">DIRECTEUR DE L'ÉTABLISSEMENT</div>
         <img
@@ -56,19 +58,19 @@
         <span class="numero-carte">01 / THE RULES</span>
         <span class="symbole-carte" aria-hidden="true">✦</span>
         <h2>Le règlement</h2>
-        <p>Monokuma observe. Les élèves enquêtent. Personne ne quitte l'école sans autorisation.</p>
+        <p>Monokuma observe. Les élèves participent à la tuerie. Personne ne quitte l'école sans réussir le procès.</p>
       </article>
       <article class="carte-jeu carte-proces">
         <span class="numero-carte">02 / CLASS TRIAL</span>
         <span class="symbole-carte" aria-hidden="true">⚖</span>
         <h2>Le procès</h2>
-        <p>Présentez vos preuves, repérez les contradictions et trouvez la vérité avant le vote final.</p>
+        <p>Enquêtez, collectez les preuves (et surtout le MONOFILUUUUU) et trouvez la vérité avant le vote final.</p>
       </article>
       <article class="carte-jeu carte-desespoir">
         <span class="numero-carte">03 / THE VERDICT</span>
         <span class="symbole-carte" aria-hidden="true">☠</span>
         <h2>Le verdict</h2>
-        <p>La majorité décide. Le résultat peut apporter l'espoir… ou plonger tout le monde dans le désespoir.</p>
+        <p>La majorité décide. Le résultat peut apporter l'espoir... ou plonger tout le monde dans le désespoir... upuhuhuhu...</p>
       </article>
     </section>
 
@@ -84,9 +86,74 @@
     </section>
 
     <div class="fin-proces"><span>END OF TRANSMISSION</span><span>HOPE ♥ DESPAIR</span><span>MONOKUMA IS WATCHING</span></div>
-    <a class="retour" href="index.html"><span aria-hidden="true">↶</span> Retourner au portfolio (pour le moment…)</a>
+
+    <a class="retour" id="retour-portfolio" href="index.html">
+      <span aria-hidden="true">↶</span> Sore wa chigau yo
+    </a>
   </main>
 
   <footer><span>ELIOT BZIB</span><span>SECRET PAGE · 11037</span></footer>
+
+  <script>
+    (() => {
+      const retour = document.getElementById('retour-portfolio');
+      if (!retour) return;
+
+      retour.addEventListener('click', (event) => {
+        // Laisse le navigateur gérer les clics secondaires et les ouvertures en nouvel onglet.
+        if (
+          event.button !== 0 || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey
+        ) return;
+
+        // Respecte la préférence d'accessibilité : navigation immédiate sans animation.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (retour.dataset.animating === 'true') return;
+
+        event.preventDefault();
+        retour.dataset.animating = 'true';
+        document.body.classList.add('objection-shake', 'objection-lock');
+
+        const overlay = document.createElement('div');
+        overlay.className = 'objection-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+
+        const speedLines = document.createElement('div');
+        speedLines.className = 'objection-speed-lines';
+
+        const slash = document.createElement('div');
+        slash.className = 'objection-slash';
+
+        const hud = document.createElement('div');
+        hud.className = 'objection-hud';
+        const hudLabel = document.createElement('span');
+        hudLabel.textContent = 'TRUTH BULLET // COUNTER ATTACK';
+        const hudValue = document.createElement('strong');
+        hudValue.textContent = 'CLASS TRIAL';
+        hud.append(hudLabel, hudValue);
+
+        const copy = document.createElement('div');
+        copy.className = 'objection-copy';
+        const kicker = document.createElement('span');
+        kicker.className = 'objection-kicker';
+        kicker.textContent = 'OBJECTION!';
+        const phrase = document.createElement('strong');
+        phrase.className = 'objection-phrase';
+        phrase.innerHTML = 'SORE WA<br>CHIGAU YO!';
+        copy.append(kicker, phrase);
+
+        const footer = document.createElement('div');
+        footer.className = 'objection-footer';
+        footer.textContent = 'TRUTH REVEALED  //  HOPE VS DESPAIR  //  11037';
+
+        overlay.append(speedLines, slash, hud, copy, footer);
+        document.body.appendChild(overlay);
+
+        window.setTimeout(() => {
+          window.location.assign(retour.href);
+        }, 1450);
+      });
+    })();
+  </script>
 </body>
 </html>

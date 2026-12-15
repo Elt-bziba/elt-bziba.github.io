@@ -1,3 +1,4 @@
+
 (function () {
   var racine = document.documentElement;
   var bouton = document.getElementById("anim");
