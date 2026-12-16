@@ -312,17 +312,15 @@ footer { border-top: 1px solid #393a45; border-bottom: 0; color: #878996; font-s
   display: block;
   color: #08080a;
   font-family: 'Barlow Condensed', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-  font-size: clamp(3.2rem, 12.5vw, 10.5rem);
-  font-weight: 900;
-  line-height: .78;
-  letter-spacing: -.055em;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: .02em;
   text-transform: uppercase;
-  -webkit-text-stroke: 2px #fff;
-  paint-order: stroke fill;
+  -webkit-text-stroke: 0;
   text-shadow:
-    4px 4px 0 #fff,
-    8px 8px 0 #08080a,
-    13px 13px 0 rgba(0, 0, 0, .38);
+    3px 3px 0 #fff,
+    6px 6px 0 rgba(0, 0, 0, .35);
 }
 
 .objection-footer {

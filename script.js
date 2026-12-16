@@ -1,4 +1,3 @@
-
 (function () {
   var racine = document.documentElement;
   var bouton = document.getElementById("anim");
@@ -123,15 +122,55 @@
   var tampon = "";
   var transitionEnCours = false;
 
+  function jouerSons() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var sortie = ctx.createGain();
+      sortie.gain.value = 0.14;
+      sortie.connect(ctx.destination);
+
+      [784, 659.25, 698.46, 523.25].forEach(function (freq, i) {
+        var t = ctx.currentTime + 0.1 + i * 0.3;
+        [1, 2.01].forEach(function (mult, k) {
+          var osc = ctx.createOscillator();
+          var env = ctx.createGain();
+          osc.type = k ? "sine" : "triangle";
+          osc.frequency.value = freq * mult;
+          env.gain.setValueAtTime(0, t);
+          env.gain.linearRampToValueAtTime(k ? 0.25 : 1, t + 0.01);
+          env.gain.exponentialRampToValueAtTime(0.001, t + 1);
+          osc.connect(env); env.connect(sortie);
+          osc.start(t); osc.stop(t + 1.05);
+        });
+      });
+
+      var t0 = ctx.currentTime + 1.7;
+      var grave = ctx.createOscillator();
+      var enveloppe = ctx.createGain();
+      grave.type = "sine";
+      grave.frequency.setValueAtTime(110, t0);
+      grave.frequency.exponentialRampToValueAtTime(38, t0 + 0.3);
+      enveloppe.gain.setValueAtTime(2.2, t0);
+      enveloppe.gain.exponentialRampToValueAtTime(0.001, t0 + 0.45);
+      grave.connect(enveloppe); enveloppe.connect(sortie);
+      grave.start(t0); grave.stop(t0 + 0.5);
+    } catch (err) {}
+  }
+
   function lancerLeProces() {
     if (transitionEnCours) return;
     transitionEnCours = true;
     document.body.classList.add("transition-tribunal-active");
 
-    var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.classList.contains("reduit");
+    if (!mouvementReduit) jouerSons();
+
     window.setTimeout(function () {
       window.location.href = "danganronpa.html";
-    }, mouvementReduit ? 80 : 850);
+    }, mouvementReduit ? 250 : 2700);
   }
 
   document.addEventListener("keydown", function (e) {
